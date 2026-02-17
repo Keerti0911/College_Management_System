@@ -118,7 +118,7 @@ Welcome,
 <div class="text-center mt-5">
 <h3>Welcome to Student System</h3>
 
-<img src="../images/college.jpg" style="border-radius:12px; max-width:500px; width:100%;">
+<img src="images/collage.jpeg" style="border-radius:12px; max-width:500px; width:100%;">
 </div>
 
 </div>
