@@ -1,276 +1,259 @@
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" />
+<meta charset="UTF-8">
+<title>About Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!--fonts-->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
-    rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"/>
 
-  <link rel="stylesheet" href="../styles/all.css" />
-  <link rel="stylesheet" href="../styles/style.css" />
-  <title>About Us</title>
+<style>
+
+/* ===== BACKGROUND ===== */
+body{
+margin:0;
+background:linear-gradient(-45deg,#020024,#000,#001f3f,#000);
+background-size:400% 400%;
+animation: gradient 15s ease infinite;
+font-family:Poppins;
+color:white;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ===== SIDEBAR ===== */
+#wrapper{display:flex;}
+
+#sidebar-wrapper{
+width:250px;
+min-height:100vh;
+background:black;
+box-shadow:0 0 25px cyan;
+}
+
+.list-group-item{
+background:black !important;
+color:#aaa !important;
+border:none;
+transition:.3s;
+}
+
+.list-group-item:hover{
+background:#001f3f !important;
+color:cyan !important;
+transform:translateX(10px);
+}
+
+.active{
+background:#001f3f !important;
+color:cyan !important;
+box-shadow:0 0 15px cyan inset;
+}
+
+/* ===== HEADER ===== */
+h2{
+text-shadow:0 0 15px cyan;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px cyan;}
+to{ text-shadow:0 0 30px cyan;}
+}
+
+/* ===== CARD ANIMATION ===== */
+.team-card{
+opacity:0;
+animation: slideUp 1s forwards;
+}
+
+.team-card:nth-child(1){animation-delay:.2s}
+.team-card:nth-child(2){animation-delay:.4s}
+.team-card:nth-child(3){animation-delay:.6s}
+.team-card:nth-child(4){animation-delay:.8s}
+
+@keyframes slideUp{
+from{transform:translateY(60px); opacity:0;}
+to{transform:translateY(0); opacity:1;}
+}
+
+/* CARD STYLE */
+.card-box{
+background:rgba(0,0,0,0.75);
+border-radius:20px;
+border:1px solid cyan;
+box-shadow:0 0 20px rgba(0,255,255,.3);
+transition:.5s;
+padding:30px;
+}
+
+.card-box:hover{
+transform:translateY(-15px) scale(1.05);
+box-shadow:0 0 40px cyan;
+}
+
+/* PROFILE IMAGE */
+.profile{
+width:100px;
+height:100px;
+border-radius:50%;
+border:3px solid cyan;
+animation: float 4s ease-in-out infinite;
+transition:.5s;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+.card-box:hover .profile{
+transform:scale(1.1) rotate(5deg);
+box-shadow:0 0 25px cyan;
+}
+
+/* NAME */
+.name{
+color:white;
+font-weight:600;
+}
+
+/* PHONE */
+.phone{
+color:#8edbff;
+}
+
+/* GITHUB ICON */
+.github{
+width:90px;
+transition:.4s;
+filter:drop-shadow(0 0 5px cyan);
+}
+
+.github:hover{
+transform:scale(1.2) rotate(10deg);
+filter:drop-shadow(0 0 15px cyan);
+}
+
+/* MENU ICON */
+#menu-toggle{
+cursor:pointer;
+transition:.4s;
+}
+#menu-toggle:hover{
+transform:rotate(180deg);
+color:cyan;
+}
+
+</style>
 </head>
 
 <body>
-  <div class="d-flex" id="wrapper">
-    <!-- Sidebar -->
-    <div class="bg-white" id="sidebar-wrapper">
-      <div class="sidebar-heading text-center py-4 primary-text fs-4 fw-bold text-uppercase border-bottom">
-        <i class="fa-solid fa-building-columns"></i>&nbsp;CMS
-      </div>
-      <div class="list-group list-group-flush my-3">
-        <a href="../pages/dashboard.html"
-          class="list-group-item list-group-item-action bg-transparent second-text fw-bold"><i
-            class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
 
-        <a href="../pages/semesterRegistration.html"
-          class="list-group-item list-group-item-action bg-transparent second-text fw-bold"><i
-            class="fas fa-brands fa-wpforms me-2"></i>Registration</a>
+<div id="wrapper">
 
-        <a href="../pages/noticeBoard.html"
-          class="list-group-item list-group-item-action bg-transparent second-text fw-bold"><i
-            class="fas fa-solid fa-scroll me-2"></i>Notice Board</a>
+<!-- SIDEBAR -->
+<div id="sidebar-wrapper">
 
-        <a href="../pages/teacherFeedback.html"
-          class="list-group-item list-group-item-action bg-transparent second-text fw-bold"><i
-            class="fas fa-solid fa-comment me-2"></i>Teacher Feedback</a>
+<div class="text-center py-4 fs-4 fw-bold border-bottom text-info">
+<i class="fa-solid fa-building-columns"></i> CMS
+</div>
 
-        <a href="../pages/aboutUs.html"
-          class="list-group-item list-group-item-action bg-transparent second-text fw-bold active"><i
-            class="fas fa-solid fa-address-card me-2"></i>About Us</a>
+<div class="list-group list-group-flush my-3">
 
-        <a href="../pages/signin.html"
-          class="list-group-item list-group-item-action bg-transparent text-danger fw-bold"><i
-            class="fas fa-power-off me-2"></i>Logout</a>
-      </div>
-    </div>
-    <!-- /#sidebar-wrapper -->
+<a href="dashboard.html" class="list-group-item fw-bold">
+<i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
 
-    <!-- Page Content -->
-    <div id="page-content-wrapper">
-      <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-4 px-4">
-        <div class="d-flex align-items-center">
-          <i class="fas fa-solid fa-bars primary-text fs-4 me-3" id="menu-toggle"></i>
-          <h2 class="fs-2 m-0">About Us</h2>
-        </div>
+<a href="semesterRegistration.html" class="list-group-item fw-bold">
+<i class="fas fa-wpforms me-2"></i>Registration</a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+<a href="noticeBoard.html" class="list-group-item fw-bold">
+<i class="fas fa-scroll me-2"></i>Notice Board</a>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li class="nav-item dropdown">
-              <a class="nav-link second-text fw-bold" href="#" id="navbarDropdown" role="button"
-                data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fas fa-user me-2"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </nav>
+<a href="teacherFeedback.html" class="list-group-item fw-bold">
+<i class="fas fa-comment me-2"></i>Teacher Feedback</a>
 
-      <div class="container-fluid px-4">
-        <!-- For demo purpose -->
-        <div>
-          <div class="row text-center text-white">
-            <div class="col-lg-8 mx-auto"></div>
-          </div>
-        </div>
-        <!-- End -->
+<a href="aboutUs.html" class="list-group-item fw-bold active">
+<i class="fas fa-address-card me-2"></i>About Us</a>
 
-        <div class="container">
-          <div class="row text-center">
-            <!-- Team item -->
-            <div class="col-xl-3 col-sm-6 mb-5">
-              <div class="bg-white rounded shadow-sm py-5 px-4">
-                <img src="c:\Users\arund\Downloads\kittyphoto1.jpg" alt=""
-                  class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm" width="100" />
-                <h5 class="mb-0">Keerti Sonakar</h5>
-                <span class="small text-muted">+91 8951232594</span>
-                <ul class="social mb-0 list-inline mt-3">
-                  <a href="https://github.com/keerthisonakar"><img src="../images/github.png" alt="gitprof" width="90"
-                      height="50" /></a>
-                </ul>
-              </div>
-            </div>
-            <!-- End -->
+<a href="signin.html" class="list-group-item text-danger fw-bold">
+<i class="fas fa-power-off me-2"></i>Logout</a>
 
-            <!-- Team item -->
-            <div class="col-xl-3 col-sm-6 mb-5">
-              <div class="bg-white rounded shadow-sm py-5 px-4">
-                <img src="c:\Users\arund\Downloads\vavalphoto.jpg" alt=""
-                  class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm" width="100" />
-                <h5 class="mb-0">Sakshi Vaval</h5>
-                <span class="small text-muted">+91 6366919716</span>
-                <ul class="social mb-0 list-inline mt-3">
-                  <a href="https://github.com/sakshivaval"><img src="../images/github.png" alt="gitprof" width="90"
-                      height="45" /></a>
-                </ul>
-              </div>
-            </div>
-            <!-- End -->
+</div>
+</div>
 
-            <!-- Team item -->
-            <div class="col-xl-3 col-sm-6 mb-5">
-              <div class="bg-white rounded shadow-sm py-5 px-4">
-                <img src="c:\Users\arund\Downloads\priya2.jpg" alt=""
-                  class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm" width="100" />
-                <h5 class="mb-0">Priya Gurav</h5>
-                <span class="small text-muted">+91 7483997650</span>
-                <ul class="social mb-0 list-inline mt-3">
-                  <a href="https://github.com/priya123143"><img src="../images/github.png" alt="gitprof" width="90"
-                      height="50" /></a>
-                </ul>
-              </div>
-            </div>
-            <!-- End -->
+<!-- CONTENT -->
+<div class="container-fluid p-4">
 
-            <!-- Team item -->
-            <div class="col-xl-3 col-sm-6 mb-5">
-              <div class="bg-white rounded shadow-sm py-5 px-4">
-                <img src="c:\Users\arund\Downloads\ambale1.jpg" alt=""
-                  class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm" width="100" />
-                <h5 class="mb-0">Keerti Ambale</h5>
-                <span class="small text-muted">+91 9380179258</span>
-                <ul class="social mb-0 list-inline mt-3">
-                  <a href="https://github.com/Keerti0911"><img src="../images/github.png" alt="gitprof" width="90"
-                      height="50" /></a>
-                </ul>
-              </div>
-            </div>
-            <!-- End -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="d-flex align-items-center mb-5">
+<i class="fas fa-bars fs-4 me-3" id="menu-toggle"></i>
+<h2>About Us</h2>
+</div>
 
-  <!-- /#page-content-wrapper -->
+<div class="row text-center">
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    var el = document.getElementById("wrapper");
-    var toggleButton = document.getElementById("menu-toggle");
+<!-- CARD -->
+<div class="col-xl-3 col-sm-6 mb-5 team-card">
+<div class="card-box">
+<img src="c:\Users\shArp\Downloads\keerti sonakar.jpeg" class="profile">
+<h5 class="mt-3 name">Keerti Sonakar</h5>
+<p class="phone">+91 8951232594</p>
+<a href="https://github.com/keerthisonakar">
+<img src="../images/github.png" class="github">
+</a>
+</div>
+</div>
 
-    toggleButton.onclick = function () {
-      el.classList.toggle("toggled");
-    };
-  </script>
-  <!-- Code injected by live-server -->
-  <script>
-    // <![CDATA[  <-- For SVG support
-    if ("WebSocket" in window) {
-      (function () {
-        function refreshCSS() {
-          var sheets = [].slice.call(document.getElementsByTagName("link"));
-          var head = document.getElementsByTagName("head")[0];
-          for (var i = 0; i < sheets.length; ++i) {
-            var elem = sheets[i];
-            var parent = elem.parentElement || head;
-            parent.removeChild(elem);
-            var rel = elem.rel;
-            if (
-              (elem.href && typeof rel != "string") ||
-              rel.length == 0 ||
-              rel.toLowerCase() == "stylesheet"
-            ) {
-              var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, "");
-              elem.href =
-                url +
-                (url.indexOf("?") >= 0 ? "&" : "?") +
-                "_cacheOverride=" +
-                new Date().valueOf();
-            }
-            parent.appendChild(elem);
-          }
-        }
-        var protocol =
-          window.location.protocol === "http:" ? "ws://" : "wss://";
-        var address =
-          protocol + window.location.host + window.location.pathname + "/ws";
-        var socket = new WebSocket(address);
-        socket.onmessage = function (msg) {
-          if (msg.data == "reload") window.location.reload();
-          else if (msg.data == "refreshcss") refreshCSS();
-        };
-        if (
-          sessionStorage &&
-          !sessionStorage.getItem("IsThisFirstTime_Log_From_LiveServer")
-        ) {
-          console.log("Live reload enabled.");
-          sessionStorage.setItem("IsThisFirstTime_Log_From_LiveServer", true);
-        }
-      })();
-    } else {
-      console.error(
-        "Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading."
-      );
-    }
-      // ]]>
-  </script>
+<!-- CARD -->
+<div class="col-xl-3 col-sm-6 mb-5 team-card">
+<div class="card-box">
+<img src="c:\Users\shArp\Downloads\sakshi vaval.jpeg" class="profile">
+<h5 class="mt-3 name">Sakshi Vaval</h5>
+<p class="phone">+91 6366919716</p>
+<a href="https://github.com/sakshivaval">
+<img src="../images/github.png" class="github">
+</a>
+</div>
+</div>
 
-  <!-- Code injected by live-server -->
-  <script>
-    // <![CDATA[  <-- For SVG support
-    if ("WebSocket" in window) {
-      (function () {
-        function refreshCSS() {
-          var sheets = [].slice.call(document.getElementsByTagName("link"));
-          var head = document.getElementsByTagName("head")[0];
-          for (var i = 0; i < sheets.length; ++i) {
-            var elem = sheets[i];
-            var parent = elem.parentElement || head;
-            parent.removeChild(elem);
-            var rel = elem.rel;
-            if (
-              (elem.href && typeof rel != "string") ||
-              rel.length == 0 ||
-              rel.toLowerCase() == "stylesheet"
-            ) {
-              var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, "");
-              elem.href =
-                url +
-                (url.indexOf("?") >= 0 ? "&" : "?") +
-                "_cacheOverride=" +
-                new Date().valueOf();
-            }
-            parent.appendChild(elem);
-          }
-        }
-        var protocol =
-          window.location.protocol === "http:" ? "ws://" : "wss://";
-        var address =
-          protocol + window.location.host + window.location.pathname + "/ws";
-        var socket = new WebSocket(address);
-        socket.onmessage = function (msg) {
-          if (msg.data == "reload") window.location.reload();
-          else if (msg.data == "refreshcss") refreshCSS();
-        };
-        if (
-          sessionStorage &&
-          !sessionStorage.getItem("IsThisFirstTime_Log_From_LiveServer")
-        ) {
-          console.log("Live reload enabled.");
-          sessionStorage.setItem("IsThisFirstTime_Log_From_LiveServer", true);
-        }
-      })();
-    } else {
-      console.error(
-        "Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading."
-      );
-    }
-      // ]]>
-  </script>
+<!-- CARD -->
+<div class="col-xl-3 col-sm-6 mb-5 team-card">
+<div class="card-box">
+<img src="c:\Users\shArp\Downloads\priya.jpeg" class="profile">
+<h5 class="mt-3 name">Priya Gurav</h5>
+<p class="phone">+91 7483997650</p>
+<a href="https://github.com/priya123143">
+<img src="../images/github.png" class="github">
+</a>
+</div>
+</div>
+
+<!-- CARD -->
+<div class="col-xl-3 col-sm-6 mb-5 team-card">
+<div class="card-box">
+<img src="c:\Users\shArp\Downloads\keerti ambale.jpeg" class="profile">
+<h5 class="mt-3 name">Keerti Ambale</h5>
+<p class="phone">+91 9380179258</p>
+<a href="https://github.com/Keerti0911">
+<img src="../images/github.png" class="github">
+</a>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+document.getElementById("menu-toggle").onclick=function(){
+document.getElementById("sidebar-wrapper").classList.toggle("d-none");
+};
+</script>
+
 </body>
-
 </html>

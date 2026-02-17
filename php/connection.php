@@ -1,12 +1,17 @@
 <?php
-  $db_server="localhost";
-  $db_username="monirul";
-  $db_password="mmi";
-  $database="student_db";
-  $conn = mysqli_connect($db_server, $db_username, $db_password, $database);
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "student_db";
 
-  if(! $conn){
-    echo "Not successful";
-  }
-  // echo "Connection successful<br>";
+// Create connection
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+// Check connection
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+// Set charset (recommended)
+mysqli_set_charset($conn, "utf8mb4");
 ?>

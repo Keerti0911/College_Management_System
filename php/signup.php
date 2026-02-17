@@ -1,37 +1,60 @@
 <?php
-  include "connection.php";
+include "connection.php";
 
-  //this is to create new table
-  $sql="CREATE TABLE IF NOT EXISTS student(reg_no varchar(9) NOT NULL PRIMARY KEY, username varchar(50), passwd varchar(50), phone_no varchar(10), email varchar(50), gender varchar(1), branch varchar(50), present_year int, fee_paid boolean, is_registered boolean);";
-  $result=mysqli_query($conn, $sql);
-  // if(! $result){
-  //   echo "Failed to create table";
-  // }
-  // echo "Created table!!";
+// Allow only POST request
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: ../pages/signup.html");
+    exit();
+}
 
-  //this is to add data to table
+// Collect and sanitize input
+$username = trim($_POST["fname"] ?? '');
+$password = $_POST["passwd"] ?? '';
+$regno    = trim($_POST["regno"] ?? '');
+$email    = trim($_POST["emailId"] ?? '');
 
-  $usrnm = $_POST["fname"];
-  $pswd = $_POST["passwd"];
-  $regno = $_POST["regno"];
-  $emailId = $_POST["emailId"];
+// Validate input
+if ($username === '' || $password === '' || $regno === '' || $email === '') {
+    die("All fields are required.");
+}
 
-  $username = stripcslashes($usrnm);
-  $password = stripcslashes($pswd);
-  $regno = stripcslashes($regno);
+// Validate email format
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    die("Invalid email format.");
+}
 
-  $username = mysqli_real_escape_string($conn,$username);
-  $password = mysqli_real_escape_string($conn,$password);
-  $regno = mysqli_real_escape_string($conn,$regno);
-  $emailId = mysqli_real_escape_string($conn,$emailId);
+// Hash password
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-  $sql2 = "INSERT INTO student(reg_no, username, passwd, email, is_registered) VALUES('$regno', '$username', '$password', '$emailId', 0);";
-  $result2 = mysqli_query($conn, $sql2);
+// Check if reg_no already exists
+$check = mysqli_prepare($conn, "SELECT id FROM student WHERE reg_no = ?");
+mysqli_stmt_bind_param($check, "s", $regno);
+mysqli_stmt_execute($check);
+mysqli_stmt_store_result($check);
 
-  if(! $result2){
-    echo "Couldn't insert into the table because such a reg no already exists!";
-    include "../pages/signup.html";    
-  }else{
-    include "../pages/signin.html";
-  }
+if (mysqli_stmt_num_rows($check) > 0) {
+    die("Registration number already exists.");
+}
+mysqli_stmt_close($check);
+
+// Insert data
+$sql = "INSERT INTO student (reg_no, username, passwd, email, is_registered)
+        VALUES (?, ?, ?, ?, 0)";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+if (!$stmt) {
+    die("Prepare failed: " . mysqli_error($conn));
+}
+
+mysqli_stmt_bind_param($stmt, "ssss", $regno, $username, $hashedPassword, $email);
+
+if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+    header("Location: ../pages/signin.html");
+    exit();
+} else {
+    die("Insert failed: " . mysqli_error($conn));
+}
 ?>

@@ -1,41 +1,80 @@
-<?php 
-  include "connection.php";
+<?php
+include "connection.php";
+session_start();
 
-  session_start();
-  $regno = $_SESSION['var'];
+// Validate session exists
+if (!isset($_SESSION['var'])) {
+    header("Location: ../pages/signin.html");
+    exit();
+}
 
-  $phoneNo = $_POST["phoneNo"];
-  $branch = $_POST["branch"];
-  $currentYear = $_POST["currentYear"];
-  $gender = $_POST["gender"];
-  $feePaid = $_POST["feePaid"];
+$regno = $_SESSION['var'];
 
-  $phoneNo = stripcslashes($phoneNo);
-  $branch = stripcslashes($branch);
-  $currentYear = stripcslashes($currentYear);
-  $gender = stripcslashes($gender);
-  $feePaid = stripcslashes($feePaid);
+// Allow only POST request
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: ../pages/semesterRegistration.html");
+    exit();
+}
 
-  $phoneNo = mysqli_real_escape_string($conn,$phoneNo);
-  $branch = mysqli_real_escape_string($conn,$branch);
-  $currentYear = mysqli_real_escape_string($conn,$currentYear);
-  $gender = mysqli_real_escape_string($conn,$gender);
-  $feePaid = mysqli_real_escape_string($conn,$feePaid);
+// Get POST data
+$phoneNo     = isset($_POST["phoneNo"]) ? trim($_POST["phoneNo"]) : "";
+$branch      = isset($_POST["branch"]) ? trim($_POST["branch"]) : "";
+$currentYear = isset($_POST["currentYear"]) ? trim($_POST["currentYear"]) : "";
+$gender      = isset($_POST["gender"]) ? trim($_POST["gender"]) : "";
+$feePaid     = isset($_POST["feePaid"]) ? 1 : 0;
 
-  // echo "Gender: '$gender', Fee Paid: '$feePaid', Reg No: '$regno'";
+// Validate required fields
+if (empty($phoneNo) || empty($branch) || empty($currentYear) || empty($gender)) {
+    include "../pages/dummyError.html";
+    exit();
+}
 
+// Validate phone number
+if (!preg_match('/^[0-9]{10}$/', $phoneNo)) {
+    include "../pages/dummyError.html";
+    exit();
+}
 
-  $sql = "UPDATE student SET phone_no='$phoneNo', gender='$gender', branch='$branch', present_year='$currentYear', fee_paid='$feePaid', is_registered='1' WHERE reg_no='$regno';";
+// Validate year
+if (!in_array($currentYear, ['1', '2', '3', '4'])) {
+    include "../pages/dummyError.html";
+    exit();
+}
 
-  $result = mysqli_query($conn, $sql);
+// Validate gender
+if (!in_array($gender, ['M', 'F'])) {
+    include "../pages/dummyError.html";
+    exit();
+}
 
+// Prepare SQL
+$sql = "UPDATE student 
+        SET phone_no=?, branch=?, present_year=?, gender=?, fee_paid=?, is_registered='1' 
+        WHERE reg_no=?";
 
-  if(! $result){
-    echo "Couldn't insert into the table because wrong or invalid data inputted!";
-    include "../pages/dummyError.html";    
-  }else{
-    // echo "This is landing from register html";
-    include "../pages/dashboard.html";
-  }
+$stmt = mysqli_prepare($conn, $sql);
 
-?>
+if (!$stmt) {
+    die("Database error");
+}
+
+// ✅ Correct parameter order
+mysqli_stmt_bind_param(
+    $stmt,
+    "ssisis",
+    $phoneNo,
+    $branch,
+    $currentYear,
+    $gender,
+    $feePaid,
+    $regno
+);
+
+if (mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+    header("Location: ../pages/dashboard.html");
+    exit();
+} else {
+    include "../pages/dummyError.html";
+}

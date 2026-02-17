@@ -1,36 +1,39 @@
 <?php
-  include "connection.php";
-  
-  session_start();
+session_start();
+include "connection.php";
 
-  $regno = $_POST["regno"];
-  $passwd = $_POST["passwd"];
-  $regno = stripcslashes($regno);
-  $password = stripcslashes($passwd);
-  $regno = mysqli_real_escape_string($conn,$regno);
-  $password = mysqli_real_escape_string($conn,$password);
-  $_SESSION['var']=$regno;
+if($_SERVER["REQUEST_METHOD"]=="POST"){
 
-  $sql = "SELECT * FROM student WHERE reg_no='$regno' and passwd='$password';";
-  $result = mysqli_query($conn, $sql);
+    $regno = $_POST["regno"];
+    $password = $_POST["passwd"];
 
-  if (mysqli_num_rows($result) > 0) {
-    // output data of each row
-    // echo "User";
-    // while($row = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
-    //   echo "regno: " . $regno. " - Password: " . $row["passwd"]. "Is Registered: " . $row["is_registered"] . "<br>";
-    // }
-    $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
-    // echo "regno: " . $regno. " - Password: " . $row["passwd"]. "Is Registered: " . $row["is_registered"] . "<br>";
+    // check user
+    $sql = "SELECT * FROM student WHERE reg_no=?";
+    $stmt = mysqli_prepare($conn,$sql);
+    mysqli_stmt_bind_param($stmt,"s",$regno);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
-    if($row["is_registered"] == 1){
-      include "../pages/dashboard.html";
-    }else{
-      include "../pages/semesterRegistration.html";
+    if(mysqli_num_rows($result)==1){
+
+        $row = mysqli_fetch_assoc($result);
+
+        if(password_verify($password,$row["passwd"])){
+
+            // store session
+            $_SESSION["user_regno"] = $row["reg_no"];
+            $_SESSION["username"] = $row["username"];
+
+            // redirect to NEW dashboard
+            header("Location: ../pages/dashboard.html");
+            exit();
+
+        } else {
+            echo "Wrong password";
+        }
+
+    } else {
+        echo "User not found";
     }
-
-  } else {
-    echo "This is error from Sign in page";
-    include "../pages/dummyError.html";
-  }
+}
 ?>
